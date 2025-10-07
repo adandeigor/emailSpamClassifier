@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: email-spam-classifier-api
+    env: node
+    region: frankfurt
+    plan: free
+    buildCommand: |
+      cd backend && npm install
+      cd ../ml_model && pip install -r requirements.txt
+      python3 -c "import nltk; nltk.download('stopwords'); nltk.download('wordnet'); nltk.download('omw-1.4')"
+    startCommand: cd backend && node app.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: PYTHON_PATH
+        value: python3

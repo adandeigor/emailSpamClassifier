@@ -1,0 +1,26 @@
+{
+  "name": "email-spam-classifier",
+  "version": "1.0.0",
+  "description": "Email spam classification system with ML model and REST API",
+  "main": "backend/app.js",
+  "scripts": {
+    "start": "cd backend && node app.js",
+    "dev": "cd backend && nodemon app.js",
+    "install-backend": "cd backend && npm install",
+    "install-ml": "cd ml_model && pip install -r requirements.txt",
+    "train-model": "cd ml_model && python3 train_model.py",
+    "setup": "npm run install-backend && npm run install-ml && npm run train-model"
+  },
+  "keywords": [
+    "spam",
+    "email",
+    "classification",
+    "machine-learning",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
